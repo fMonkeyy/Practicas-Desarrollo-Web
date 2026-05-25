@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica Básica Flask</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Registro de Usuarios</h1>
+        
+        <form action="/insertar" method="POST" id="miFormulario">
+            <div class="grupo-input">
+                <label for="nombre">Nombre (Solo letras):</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+            
+            <div class="grupo-input">
+                <label for="correo">Correo electrónico:</label>
+                <input type="email" id="correo" name="correo" required>
+            </div>
+            
+            <button type="submit">Enviar</button>
+        </form>
+
+        <hr>
+
+        <h2>Datos Ingresados</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for usuario in usuarios %}
+                <tr>
+                    <td>{{ usuario.nombre }}</td>
+                    <td>{{ usuario.correo }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="2" class="sin-datos">Aún no hay datos registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
